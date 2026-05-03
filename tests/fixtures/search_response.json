@@ -1,0 +1,7 @@
+{
+    "object": "list",
+    "data": [
+        {"name": "Grazilzill, the UnNatural", "type_line": "Legendary Creature — Elf", "mana_cost": "{3}{G}", "id": "abc123"},
+        {"name": "Kamalach, the Rigged", "type_line": "Legendary Creature — Elf", "mana_cost": "{2}{G}", "id": "def456"}
+    ]
+}
