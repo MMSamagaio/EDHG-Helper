@@ -3,6 +3,7 @@
 
 import argparse
 from compara import main as compare_main
+from sinergia import main as synergy_main
 
 def main():
     parser = argparse.ArgumentParser(description="EDH Helper")
@@ -11,11 +12,15 @@ def main():
     if len(__import__('sys').argv) > 1 and __import__('sys').argv[1] == "compare":
         parser.add_argument("deck_path")
         parser.add_argument("colecao_path")
+    elif len(__import__('sys').argv) > 1 and __import__('sys').argv[1] == "synergy":
+        parser.add_argument("commander")
 
     args = parser.parse_args()
 
     if args.command == "compare":
         compare_main(args.deck_path, args.colecao_path)
+    elif args.command == "synergy":
+        synergy_main(args.commander)
     elif args.command == "help":
         print("Usage: edh-helper <command> [args]")
         print("Commands: compare, synergy, search, help")
