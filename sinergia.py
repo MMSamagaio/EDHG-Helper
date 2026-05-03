@@ -24,6 +24,16 @@ def buscar_sinergias(commander, client=None, tipo=None):
 
     return results
 
+def search_geral(query, client=None):
+    if client is None:
+        client = ScryfallClient()
+
+    cartas = client.search(query)[:20]
+    for c in cartas:
+        print(f"  • {c['name']} ({c.get('mana_cost', '?')}) - {c.get('type_line', '')}")
+
+    return cartas
+
 def main(commander, tipo=None):
     client = ScryfallClient()
     sinergias = buscar_sinergias(commander, client, tipo)
