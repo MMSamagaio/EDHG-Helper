@@ -2,13 +2,21 @@
 """EDH Helper - Commander deck comparison and synergy tool."""
 
 import argparse
+from compara import main as compare_main
 
 def main():
     parser = argparse.ArgumentParser(description="EDH Helper")
     parser.add_argument("command", choices=["compare", "synergy", "search", "help"])
+
+    if len(__import__('sys').argv) > 1 and __import__('sys').argv[1] == "compare":
+        parser.add_argument("deck_path")
+        parser.add_argument("colecao_path")
+
     args = parser.parse_args()
 
-    if args.command == "help":
+    if args.command == "compare":
+        compare_main(args.deck_path, args.colecao_path)
+    elif args.command == "help":
         print("Usage: edh-helper <command> [args]")
         print("Commands: compare, synergy, search, help")
 
